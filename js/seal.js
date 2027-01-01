@@ -13,7 +13,8 @@ function size() {
   mid.style.cssText = `left:${cx}px;top:${cy}px;width:${R * .98}px;height:${R * 1.02}px;--r:${R}px`;
   mid.classList.toggle('tight', R < 19.5 * rem); place(); ask();
 }
-/* names run down each side, clear of the rim and of each other, with a fine line back to the petal */
+/* names run down each side, clear of the rim and of each other, with a fine line back to the petal.
+   Where a side has no room for a note of two lines, the note may run on toward the edge of the window instead */
 let pins = [];
 function place() {
   pins = []; for (const left of [true, false]) {
@@ -23,7 +24,7 @@ function place() {
     side.forEach((o, k) => { o.y = Math.max(o.y, k ? side[k - 1].y + side[k - 1].h + gap : pad); });
     for (let k = side.length - 1; k >= 0; k--) side[k].y = Math.min(side[k].y, k < side.length - 1 ? side[k + 1].y - side[k].h - gap : H - pad - side[k].h);
     side.forEach(o => { const near = o.y > cy ? o.y - cy : o.y + o.h < cy ? cy - o.y - o.h : 0, dx = Math.sqrt(Math.max(0, R * R - near * near)), off = Math.max(dx + 1.5 * rem, Math.abs(Math.cos(o.a)) * R + 1.1 * rem), x = cx + (left ? -off : off);
-      o.e.classList.toggle('l', left); o.e.style.top = o.y + 'px'; o.e.style.left = left ? '' : x + 'px'; o.e.style.right = left ? W - x + 'px' : '';
+      o.e.classList.toggle('l', left); o.e.classList.toggle('wide', note < 2.6 * rem); o.e.style.setProperty('--w', Math.max(14.5 * rem, (left ? x : W - x) - .8 * rem) + 'px'); o.e.style.top = o.y + 'px'; o.e.style.left = left ? '' : x + 'px'; o.e.style.right = left ? W - x + 'px' : '';
       pins[o.i] = [cx + Math.cos(o.a) * R * 1.005, cy + Math.sin(o.a) * R * 1.005, x + (left ? 1 : -1) * .35 * rem, o.y + .95 * rem]; });
   }
 }
